@@ -1,7 +1,7 @@
 build/
 dist/
 debug/
-nbproject/private/
+private/
 *.o
 *.d
 *.p1
@@ -16,3 +16,6 @@ nbproject/private/
 *.cmf
 *.hxl
 *.mum
+*.workspace
+Project Backups/
+*Autosaved*
