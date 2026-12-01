@@ -1,0 +1,50 @@
+#include <xc.h>
+#define _XTAL_FREQ 20000000
+
+#define SS RC0
+void max_write(unsigned int address, unsigned int data);
+void main(void) {
+ 
+    SSPCON=0X20;
+    SSPSTAT=0X00;
+    
+    TRISC5 = 0; //SDO MOSI DOUT
+    TRISC4 = 1; //SDI MISO DIN
+    TRISC3 = 0; //SCK CLK
+    TRISC0 = 0; //CS SS LOAD  
+    
+   SS=1;
+    __delay_ms(5);
+    
+    max_write(0X09,0XFF); //DECODE
+    max_write(0X0A,0X0F); //INTENSITY
+    max_write(0X0B,0X07);//SCANLIMIT
+    max_write(0X0C,0x01);//SHUTDOWN
+ 
+    
+    while(1)
+    {
+        max_write(0x02,5);
+        
+    }
+       return;
+}
+ 
+    
+void max_write(unsigned int address, unsigned int data)
+{
+  //SEND ADDRESS
+    SS=0;
+    SSPBUF=address;
+    while(SSPIF==0);
+    SSPIF=0;
+
+    
+    //SEND DATA
+
+    SSPBUF=data;
+    while(SSPIF==0);
+    SSPIF=0;
+    SS=1;  
+    __delay_ms(5);
+}
